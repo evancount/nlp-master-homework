@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NLP高階執行師證照班｜課後作業指引</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;font-family:'Noto Sans TC','Inter',system-ui,sans-serif;background:#5c4a3a}
+
+:root{
+  --kraft:#f5e6d0;
+  --kraft-dark:#e8d5b8;
+  --kraft-line:rgba(120,90,60,0.10);
+  --ink:#3a2a1a;
+  --ink-dim:rgba(58,42,26,0.5);
+  --accent:#00A89D;
+  --accent-bg:rgba(0,168,157,0.12);
+  --accent-glow:rgba(0,168,157,0.06);
+  --red:#e05555;
+  --orange:#e8913a;
+  --green:#4caf50;
+  --purple:#7c5cbf;
+  --ring-color:#b8a890;
+  --shadow:rgba(60,40,20,0.25);
+}
+
+/* ===== NOTEBOOK CONTAINER ===== */
+.notebook{
+  position:fixed;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#5c4a3a 0%,#4a3828 100%);
+  perspective:1200px;
+}
+
+.book{
+  position:relative;
+  width:min(92vw,1100px);
+  height:min(88vh,750px);
+  transform-style:preserve-3d;
+}
+
+/* ===== PAGE STYLING ===== */
+.slide{
+  position:absolute;inset:0;
+  background:var(--kraft);
+  border-radius:4px 16px 16px 4px;
+  box-shadow:4px 4px 20px var(--shadow),inset 0 0 60px rgba(180,160,130,0.15);
+  padding:50px 60px 50px 90px;
+  opacity:0;pointer-events:none;
+  transition:opacity 0.5s ease,transform 0.5s ease;
+  transform:rotateY(-3deg);
+  overflow-y:auto;
+  display:flex;flex-direction:column;
+  cursor:pointer;
+}
+.slide.on{opacity:1;pointer-events:auto;transform:rotateY(0)}
+
+/* Paper texture lines */
+.slide::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(
+    transparent,transparent 31px,var(--kraft-line) 31px,var(--kraft-line) 32px
+  );
+  pointer-events:none;border-radius:inherit;
+  top:48px;
+}
+
+/* Red margin line */
+.slide::after{
+  content:'';position:absolute;left:75px;top:0;bottom:0;
+  width:2px;background:rgba(220,80,80,0.18);
+  pointer-events:none;
+}
+
+/* ===== RING HOLES ===== */
+.rings{
+  position:absolute;left:-2px;top:0;bottom:0;width:40px;z-index:10;
+  pointer-events:none;
+}
+.ring{
+  position:absolute;left:8px;
+  width:28px;height:28px;border-radius:50%;
+  border:3px solid var(--ring-color);
+  background:radial-gradient(circle at 40% 40%,#c8b8a0,#a89878);
+  box-shadow:inset 0 2px 4px rgba(0,0,0,0.2),0 1px 3px rgba(0,0,0,0.15);
+}
+.ring::after{
+  content:'';position:absolute;
+  left:50%;top:50%;transform:translate(-50%,-50%);
+  width:10px;height:10px;border-radius:50%;
+  background:var(--kraft-dark);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,0.15);
+}
+
+/* ===== TAB DIVIDERS ===== */
+.tabs{
+  position:absolute;right:-52px;top:40px;
+  display:flex;flex-direction:column;gap:6px;
+  z-index:20;
+}
+.tab{
+  width:52px;padding:10px 6px;
+  background:var(--kraft-dark);
+  border-radius:0 10px 10px 0;
+  font-size:11px;font-weight:700;
+  color:var(--ink-dim);
+  text-align:center;
+  cursor:pointer;
+  transition:all 0.3s ease;
+  border:1px solid rgba(0,0,0,0.06);
+  border-left:none;
+  writing-mode:horizontal-tb;
+  line-height:1.2;
+  box-shadow:2px 2px 6px rgba(0,0,0,0.08);
+}
+.tab:hover{background:var(--kraft);color:var(--ink)}
+.tab.active{
+  background:var(--accent);color:#fff;
+  box-shadow:2px 2px 10px rgba(0,168,157,0.3);
+  width:58px;
+}
+
+/* ===== TYPOGRAPHY ===== */
+h1{
+  font-size:clamp(2.2rem,5vw,3.2rem);font-weight:900;
+  color:var(--ink);line-height:1.15;letter-spacing:-1px;
+}
+h2{
+  font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:800;
+  color:var(--ink);line-height:1.2;letter-spacing:-0.5px;
+}
+h3{
+  font-size:clamp(1.1rem,2vw,1.4rem);font-weight:700;
+  color:var(--ink);line-height:1.3;
+}
+.sub{
+  font-size:clamp(0.95rem,1.5vw,1.15rem);
+  color:var(--ink-dim);margin-top:12px;
+  line-height:1.6;max-width:700px;
+}
+
+/* Highlights */
+.hl{
+  background:var(--accent-bg);
+  padding:2px 10px;border-radius:6px;
+  display:inline;white-space:nowrap;
+  color:var(--accent);font-weight:700;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone;
+}
+.hl-r{background:rgba(224,85,85,0.12);color:var(--red);padding:2px 10px;border-radius:6px;display:inline;white-space:nowrap;font-weight:700}
+.hl-o{background:rgba(232,145,58,0.12);color:var(--orange);padding:2px 10px;border-radius:6px;display:inline;white-space:nowrap;font-weight:700}
+.hl-g{background:rgba(76,175,80,0.12);color:var(--green);padding:2px 10px;border-radius:6px;display:inline;white-space:nowrap;font-weight:700}
+.hl-p{background:rgba(124,92,191,0.12);color:var(--purple);padding:2px 10px;border-radius:6px;display:inline;white-space:nowrap;font-weight:700}
+
+/* ===== CARD / BOX ===== */
+.card{
+  background:rgba(255,255,255,0.45);
+  border:1px solid rgba(0,0,0,0.06);
+  border-radius:12px;padding:20px 24px;
+  margin-top:16px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.04);
+}
+.card h3{margin-bottom:8px}
+.card p{font-size:0.95rem;color:var(--ink-dim);line-height:1.55}
+
+/* ===== STEP CARDS ===== */
+.steps{
+  display:flex;gap:16px;margin-top:20px;flex-wrap:wrap;justify-content:center;
+}
+.step{
+  flex:1;min-width:180px;max-width:280px;
+  text-align:center;padding:24px 18px;
+  border-radius:14px;
+  background:rgba(255,255,255,0.5);
+  border:1px solid rgba(0,0,0,0.06);
+  opacity:0;transform:translateY(30px);
+  transition:all 0.5s cubic-bezier(0.34,1.56,0.64,1);
+}
+.step.in{opacity:1;transform:translateY(0)}
+.step .icon{font-size:2.4rem;margin-bottom:10px}
+.step h3{font-size:1rem;margin-bottom:6px;color:var(--accent)}
+.step p{font-size:0.85rem;color:var(--ink-dim);line-height:1.45}
+
+/* ===== TABLE-LIKE ROWS ===== */
+.field-row{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:12px 16px;
+  border-bottom:1px dashed rgba(0,0,0,0.08);
+  opacity:0;transform:translateX(-20px);
+  transition:all 0.4s ease;
+}
+.field-row.in{opacity:1;transform:translateX(0)}
+.field-label{
+  min-width:80px;font-weight:700;font-size:0.9rem;
+  color:var(--accent);padding-top:2px;
+  flex-shrink:0;
+}
+.field-desc{font-size:0.9rem;color:var(--ink-dim);line-height:1.5}
+.field-blank{
+  flex:1;min-height:24px;
+  border-bottom:1.5px solid rgba(0,0,0,0.1);
+  margin-left:8px;
+}
+
+/* ===== ICEBERG ===== */
+.iceberg{
+  position:relative;width:100%;max-width:500px;margin:16px auto 0;
+}
+.ice-layer{
+  display:flex;align-items:center;gap:14px;
+  padding:10px 16px;margin-bottom:4px;
+  border-radius:10px;
+  opacity:0;transform:translateY(15px);
+  transition:all 0.4s ease;
+}
+.ice-layer.in{opacity:1;transform:translateY(0)}
+.ice-icon{font-size:1.3rem;flex-shrink:0}
+.ice-label{font-size:0.85rem;font-weight:700;min-width:90px;flex-shrink:0}
+.ice-hint{font-size:0.8rem;color:var(--ink-dim);line-height:1.4}
+.ice-above{background:rgba(0,168,157,0.08)}
+.ice-line{
+  height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);
+  margin:8px 0;border-radius:2px;
+}
+.ice-below{background:rgba(0,168,157,0.04)}
+
+/* ===== STANCE CARDS ===== */
+.stance-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;
+}
+.stance{
+  padding:18px;border-radius:12px;
+  background:rgba(255,255,255,0.45);
+  border-left:4px solid;
+  opacity:0;transform:scale(0.9);
+  transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+.stance.in{opacity:1;transform:scale(1)}
+.stance .emoji{font-size:1.6rem;margin-bottom:6px}
+.stance h3{font-size:0.95rem;margin-bottom:4px}
+.stance p{font-size:0.8rem;color:var(--ink-dim);line-height:1.4}
+.stance .quote{font-style:italic;font-size:0.82rem;color:var(--ink);margin-top:6px;padding:6px 10px;background:rgba(0,0,0,0.03);border-radius:6px}
+
+/* ===== EXAMPLE BOX ===== */
+.example{
+  background:rgba(0,168,157,0.06);
+  border:1px dashed var(--accent);
+  border-radius:12px;padding:18px 22px;
+  margin-top:14px;
+}
+.example-title{font-size:0.8rem;font-weight:700;color:var(--accent);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px}
+
+/* ===== PROGRESS & NAV ===== */
+.bar{position:fixed;bottom:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),#4caf50);z-index:99;transition:width 0.3s;border-radius:0 2px 0 0}
+.cnt{position:fixed;bottom:12px;right:20px;font-size:0.7rem;color:rgba(255,255,255,0.35);z-index:99;font-family:'Inter',monospace}
+
+.nav-hint{
+  position:fixed;bottom:14px;left:50%;transform:translateX(-50%);
+  font-size:0.7rem;color:rgba(255,255,255,0.25);z-index:99;
+}
+
+/* ===== COVER SPECIFIC ===== */
+.cover{
+  justify-content:center;align-items:center;text-align:center;
+  background:linear-gradient(180deg,var(--kraft) 0%,var(--kraft-dark) 100%);
+}
+.cover-logo{width:100px;height:100px;margin-bottom:20px}
+.cover-badge{
+  display:inline-block;padding:6px 18px;
+  background:var(--accent);color:#fff;
+  border-radius:20px;font-size:0.8rem;font-weight:600;
+  margin-bottom:16px;letter-spacing:1px;
+}
+.cover-ig{font-size:0.8rem;color:var(--ink-dim);margin-top:16px}
+
+/* ===== DAY DIVIDER ===== */
+.day-cover{
+  justify-content:center;align-items:center;text-align:center;
+  background:linear-gradient(135deg,var(--kraft) 0%,rgba(0,168,157,0.06) 100%);
+}
+.day-num{
+  font-size:clamp(5rem,12vw,8rem);font-weight:900;
+  color:var(--accent);opacity:0.15;line-height:1;
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);
+}
+.day-label{
+  position:relative;z-index:2;
+}
+
+/* ===== SECTION TITLE ===== */
+.section-title{
+  justify-content:center;text-align:left;
+}
+.hw-badge{
+  display:inline-block;padding:4px 14px;
+  background:var(--accent);color:#fff;
+  border-radius:16px;font-size:0.75rem;font-weight:700;
+  margin-bottom:12px;letter-spacing:0.5px;
+}
+
+/* ===== REFLECTION BOX ===== */
+.reflect{
+  background:rgba(0,168,157,0.06);
+  border-radius:14px;padding:24px;margin-top:16px;
+  border:2px solid rgba(0,168,157,0.15);
+  text-align:center;
+}
+.reflect-q{
+  font-size:clamp(1rem,2vw,1.25rem);
+  font-weight:700;color:var(--ink);line-height:1.5;
+  font-style:italic;
+}
+
+/* ===== CLOSING ===== */
+.closing{
+  justify-content:center;align-items:center;text-align:center;
+  background:linear-gradient(180deg,var(--kraft) 0%,var(--kraft-dark) 100%);
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .slide{padding:36px 28px 36px 60px}
+  .slide::after{left:48px}
+  .tabs{right:-40px}
+  .tab{width:40px;font-size:9px;padding:8px 4px}
+  .tab.active{width:44px}
+  .rings{display:none}
+  .stance-grid{grid-template-columns:1fr}
+  .steps{flex-direction:column;align-items:center}
+  .field-row{flex-direction:column;gap:4px}
+  .field-label{min-width:auto}
+}
+
+/* scrollbar */
+.slide::-webkit-scrollbar{width:4px}
+.slide::-webkit-scrollbar-track{background:transparent}
+.slide::-webkit-scrollbar-thumb{background:rgba(0,0,0,0.1);border-radius:4px}
+</style>
+</head>
+<body>
+
+<div class="notebook">
+  <div class="book">
+
+    <!-- RING HOLES -->
+    <div class="rings">
+      <div class="ring" style="top:8%"></div>
+      <div class="ring" style="top:22%"></div>
+      <div class="ring" style="top:36%"></div>
+      <div class="ring" style="top:50%"></div>
+      <div class="ring" style="top:64%"></div>
+      <div class="ring" style="top:78%"></div>
+      <div class="ring" style="top:92%"></div>
+    </div>
+
+    <!-- TAB DIVIDERS -->
+    <div class="tabs">
+      <div class="tab active" onclick="goTab(0)">封面</div>
+      <div class="tab" onclick="goTab(2)">Day1</div>
+      <div class="tab" onclick="goTab(3)">作業一</div>
+      <div class="tab" onclick="goTab(9)">作業二</div>
+      <div class="tab" onclick="goTab(12)">Day2</div>
+      <div class="tab" onclick="goTab(13)">作業三</div>
+      <div class="tab" onclick="goTab(19)">作業四</div>
+      <div class="tab" onclick="goTab(23)">繳交</div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SLIDE 1: COVER -->
+    <!-- ============================================ -->
+    <div class="slide cover on">
+      <svg class="cover-logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#64b5f6"/>
+            <stop offset="25%" style="stop-color:#7c5cbf"/>
+            <stop offset="50%" style="stop-color:#e05580"/>
+            <stop offset="75%" style="stop-color:#ff8a65"/>
+            <stop offset="100%" style="stop-color:#ffd54f"/>
+          </linearGradient>
+        </defs>
+        <path d="M100 45 C60 45 30 70 30 105 C30 135 50 155 75 160 L70 175 C70 180 75 185 80 185 L85 185 C85 170 85 165 85 160 C90 161 95 161 100 161 C140 161 170 135 170 105 C170 70 140 45 100 45Z" fill="url(#bg1)"/>
+        <circle cx="70" cy="95" r="8" fill="rgba(255,255,255,0.3)"/>
+        <circle cx="100" cy="80" r="6" fill="rgba(255,255,255,0.2)"/>
+        <circle cx="130" cy="95" r="7" fill="rgba(255,255,255,0.25)"/>
+        <circle cx="115" cy="120" r="5" fill="rgba(255,255,255,0.2)"/>
+        <line x1="70" y1="95" x2="100" y2="80" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+        <line x1="100" y1="80" x2="130" y2="95" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+        <line x1="130" y1="95" x2="115" y2="120" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+        <line x1="70" y1="95" x2="115" y2="120" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+        <text x="90" y="30" fill="#00A89D" font-size="16" font-weight="bold">+</text>
+        <text x="105" y="22" fill="#00A89D" font-size="22" font-weight="bold">+</text>
+        <text x="120" y="32" fill="#00A89D" font-size="14" font-weight="bold">+</text>
+      </svg>
+      <div class="cover-badge">NLP MASTER PRACTITIONER</div>
+      <h1>NLP高階執行師證照班<br><span style="font-size:0.65em;color:var(--accent)">薩提爾殿堂</span><br><span style="font-size:0.45em;font-weight:500;color:var(--ink-dim)">課後作業指引</span></h1>
+      <p class="sub">主講：徐承庚</p>
+      <p class="cover-ig">roger820510 ＠ nlplife</p>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SLIDE 2: TABLE OF CONTENTS -->
+    <!-- ============================================ -->
+    <div class="slide" style="justify-content:center">
+      <h2>作業總覽</h2>
+      <p class="sub" style="margin-bottom:20px">四份作業，分兩天課後完成</p>
+      <div class="steps">
+        <div class="step" style="border-top:3px solid var(--accent)">
+          <div class="icon">📘</div>
+          <h3>Day 1</h3>
+          <p><strong>作業一</strong><br>一次卡住的銷售面談<br>世界觀歸納練習</p>
+          <p style="margin-top:8px"><strong>作業二</strong><br>薩提爾信念<br>× 我的業務現場</p>
+        </div>
+        <div class="step" style="border-top:3px solid var(--purple)">
+          <div class="icon">📙</div>
+          <h3>Day 2</h3>
+          <p><strong>作業三</strong><br>客戶生存姿態<br>實戰辨識觀察</p>
+          <p style="margin-top:8px"><strong>作業四</strong><br>用冰山理解<br>你最頭痛的客戶</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SLIDE 3: DAY 1 COVER -->
+    <!-- ============================================ -->
+    <div class="slide day-cover">
+      <div class="day-num">01</div>
+      <div class="day-label">
+        <div class="cover-badge">DAY 1 HOMEWORK</div>
+        <h1>第一天課後作業</h1>
+        <p class="sub">向內覺察自己<br>調整銷售心態與定位</p>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SLIDE 4: HW1 TITLE -->
+    <!-- ============================================ -->
+    <div class="slide section-title">
+      <div class="hw-badge">作業一</div>
+      <h1>一次卡住的<br><span class="hl">銷售面談</span></h1>
+      <p class="sub">運用薩提爾的「世界觀歸納」架構，分析一次讓你受困的客戶互動經驗</p>
+      <div class="card" style="margin-top:24px">
+        <h3>🎯 這份作業幫你練習什麼？</h3>
+        <p>把課堂學到的「成長模式 vs 等級模式」分析框架，實際套用在自己的真實銷售經驗上，而不只是理解概念</p>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SLIDE 5: HW1 STEP 1 -->
+    <!-- ============================================ -->
+    <div class="slide">
+      <div class="hw-badge">作業一 ・ 第一步</div>
+      <h2>回想一次<span class="hl-r">卡住</span>的客戶互動</h2>
+      <p class="sub">請找一個讓你感到挫折的真實經驗</p>
+      <div class="steps" style="margin-top:24px">
+        <div class="step">
+          <div class="icon">🚫</div>
+          <h3>被拒絕</h3>
+          <p>約訪被打槍、<br>提案被否決</p>
+        </div>
+        <div class="step">
+          <div class="icon">😶</div>
+          <h3>已讀不回</h3>
+          <p>傳了方案後<br>石沉大海</p>
+        </div>
+        <div class="step">
+          <div class="icon">😤</div>
+          <h3>被洗臉</h3>
+          <p>面談中被質疑<br>專業或動機</p>
+        </div>
+        <div class="step">
+          <div class="icon">🔄</div>
+          <h3>客戶反悔</h3>
+          <p>都要簽了<br>突然說再想想</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SLIDE 6: HW1 STEP 2 - FIVE FIELDS -->
+    <!-- ============================================ -->
+    <div class="slide">
+      <div class="hw-badge">作業一 ・ 第二步</div>
+      <h2>五項<span class="hl">世界觀歸納</span></h2>
+      <p class="sub">依照薩提爾模式，逐項分析這次互動</p>
+      <div style="margin-top:16px">
+        <div class="field-row">
+          <div class="field-label">① 事件</div>
+          <div class="field-desc">具體發生了什麼事？<span style="color:var(--ink-dim);font-size:0.82rem">（例：去醫院辦職域開發講座，講完勞保優化只有 1 人留下）</span></div>
+        </div>
+        <div class="field-row">
+          <div class="field-label">② 角色</div>
+          <div class="field-desc">你當時的身份定位是什麼？客戶把你當什麼角色？</div>
+        </div>
+        <div class="field-row">
+          <div class="field-label">③ 關係</div>
+          <div class="field-desc">你跟客戶之間的權力動態？誰高誰低？還是平等？你害怕什麼？</div>
+        </div>
+        <div class="field-row">
+          <div class="field-label">④ 主觀想法</div>
+          <div class="field-desc">你對這件事的詮釋/信念是什麼？<span style="font-size:0.82rem">（例：「一定是我不夠專業」）</span></div>
+        </div>
+        <div class="field-row">
+          <div class="field-label">⑤ 改變態度</div>
+          <div class="field-desc">你現在願意怎麼調整？具體可以做什麼不同的事？</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SLIDE 7: HW1 STEP 3 - GROWTH vs HIERARCHY -->
+    <!-- ============================================ -->
+    <div class="slide">
+      <div class="hw-badge">作業一 ・ 第三步</div>
+      <h2>對照<span class="hl-g">成長模式</span> vs <span class="hl-r">等級模式</span></h2>
+      <p class="sub">回顧你的五項歸納，在以下四個面向各標註至少 2 項</p>
+      <div class="stance-grid" style="margin-top:16px">
+        <div class="stance" style="border-color:var(--accent)">
+          <div class="emoji">🤝</div>
+          <h3>對關係的定義</h3>
+          <p>我和客戶的價值是平等的嗎？<br>還是有誰在支配/服從？</p>
+        </div>
+        <div class="stance" style="border-color:var(--purple)">
+          <div class="emoji">👤</div>
+          <h3>對個體的定義</h3>
+          <p>我是靠內在力量定義自己？<br>還是需要客戶認可才有價值？</p>
+        </div>
+        <div class="stance" style="border-color:var(--orange)">
+          <div class="emoji">📋</div>
+          <h3>對事件的定義</h3>
+          <p>我認為這件事有多種解法？<br>還是線性歸因「都是我的錯」？</p>
+        </div>
+        <div class="stance" style="border-color:var(--green)">
+          <div class="emoji">🔄</div>
+          <h3>對改變的態度</h3>
+          <p>我把不適視為改變的訊號？<br>還是害怕未知、想維持現狀？</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SLIDE 8: HW1 STEP 4 - REFLECTION -->
+    <!-- ============================================ -->
+    <div class="slide" style="justify-content:center;text-align:center">
+      <div class="hw-badge">作業一 ・ 第四步</div>
+      <h2>關鍵反思</h2>
+      <div class="reflect" style="margin-top:24px">
+        <div class="reflect-q">「如果我帶著完全的<span class="hl-g">成長模式</span><br>重新面對這位客戶，<br>我的<span class="hl">開場白</span>和<span class="hl">態度</span><br>會有什麼不同？」</div>
+      </div>
+      <p class="sub" style="margin-top:20px;text-align:center">請寫下你的新開場白（至少 3 句話）<br>並說明你的態度會如何調整</p>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SLIDE 9: HW1 EXAMPLE -->
+    <!-- ============================================ -->
+    <div class="slide">
+      <div class="hw-badge">作業一 ・ 填寫範例</div>
+      <h2>範例：<span class="hl">職域開發</span>場景</h2>
+      <div style="margin-top:12px">
+        <div class="field-row">
+          <div class="field-label" style="color:var(--accent)">事件</div>
+          <div class="field-desc">去醫院辦住院醫師職域開發講座，講完勞保優化，10 人離開只有 1 人願意談</div>
+        </div>
+        <div class="field-row">
+          <div class="field-label" style="color:var(--accent)">角色</div>
+          <div class="field-desc">我是財務顧問；但醫師可能認為我是「來推銷的業務」</div>
+        </div>
+        <div class="field-row">
+          <div class="field-label" style="color:var(--accent)">關係</div>
+          <div class="field-desc">我感覺自己低姿態、害怕被洗臉 → <span class="hl-r">等級模式</span></div>
+        </div>
+        <div class="field-row">
+          <div class="field-label" style="color:var(--accent)">主觀想法</div>
+          <div class="field-desc">「我的表現讓他們覺得我沒自信，所以不信任我」</div>
+        </div>
+        <div class="field-row">
+          <div class="field-label" style="color:var(--accent)">改變態度</div>
+          <div class="field-desc">設計暖場問題建立關係，態度從容展現權威 → <span class="hl-g">成長模式</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SLIDE 10: HW2 TITLE -->
+    <!-- ============================================ -->
+    <div class="slide section-title">
+      <div class="hw-badge">作業二</div>
+      <h1>薩提爾信念 ×<br><span class="hl">我的業務現場</span></h1>
+      <p class="sub">從課堂教授的薩提爾治療信念中，挑選最能應用在保險銷售的 3 條信念，連結 NLP 基本假設與你的實戰經驗</p>
+      <div class="card" style="margin-top:24px">
+        <h3>🎯 這份作業幫你練習什麼？</h3>
+        <p>強化薩提爾與 NLP 理論的交叉連結能力，透過銷售經驗內化概念，為筆試做準備</p>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SLIDE 11: HW2 STEP 1 -->
+    <!-- ============================================ -->
+    <div class="slide">
+      <div class="hw-badge">作業二 ・ 步驟說明</div>
+      <h2>挑選 <span class="hl">3 條</span> 信念</h2>
+      <p class="sub">每條信念，完成以下三層書寫</p>
+      <div class="steps" style="margin-top:24px">
+        <div class="step" style="border-top:3px solid var(--accent)">
+          <div class="icon">💡</div>
+          <h3>第一層</h3>
+          <p>用自己的話<br>說這條信念的意思</p>
+        </div>
+        <div class="step" style="border-top:3px solid var(--purple)">
+          <div class="icon">🔗</div>
+          <h3>第二層</h3>
+          <p>對應到哪一條<br>NLP 基本假設？</p>
+        </div>
+        <div class="step" style="border-top:3px solid var(--orange)">
+          <div class="icon">💼</div>
+          <h3>第三層</h3>
+          <p>在保險銷售中<br>可以怎麼應用？</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SLIDE 12: HW2 EXAMPLE 1 -->
+    <!-- ============================================ -->
+    <div class="slide">
+      <div class="hw-badge">作業二 ・ 應用範例</div>
+      <h2>信念 × 業務場景 <span class="hl">示範</span></h2>
+      <div class="example" style="margin-top:16px">
+        <div class="example-title">範例 ❶</div>
+        <h3 style="margin-bottom:6px">「問題本身不是問題，應對問題的方式才是問題」</h3>
+        <p style="font-size:0.88rem;color:var(--ink-dim);line-height:1.55">
+          <strong style="color:var(--accent)">業務應用：</strong>客戶說「保險都是騙人的」→ 問題不在保險本身，而是他過去「被怎麼對待過」。身為業務，我該關注的不是反駁他的觀點，而是理解他的應對方式背後的經驗</p>
+      </div>
+      <div class="example" style="margin-top:12px">
+        <div class="example-title">範例 ❷</div>
+        <h3 style="margin-bottom:6px">「大部分人傾向選擇熟悉的而非舒適的」</h3>
+        <p style="font-size:0.88rem;color:var(--ink-dim);line-height:1.55">
+          <strong style="color:var(--accent)">業務應用：</strong>客戶明知該規劃卻不斷拖延，不是不懂，是「改變本身」讓人不安。業務要做的是降低改變的不確定感，而非給更多數據轟炸</p>
+      </div>
+      <div class="example" style="margin-top:12px">
+        <div class="example-title">範例 ❸</div>
+        <h3 style="margin-bottom:6px">「改變是有可能的，即使外在改變有限」</h3>
+        <p style="font-size:0.88rem;color:var(--ink-dim);line-height:1.55">
+          <strong style="color:var(--accent)">業務應用：</strong>客戶預算真的有限，但對「保障」的認知框架是可以被調整的。預算改變不了，但內在地圖可以重新描繪</p>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SLIDE 13: DAY 2 COVER -->
+    <!-- ============================================ -->
+    <div class="slide day-cover">
+      <div class="day-num">02</div>
+      <div class="day-label">
+        <div class="cover-badge" style="background:var(--purple)">DAY 2 HOMEWORK</div>
+        <h1>第二天課後作業</h1>
+        <p class="sub">向外觀察與理解客戶<br>提升讀人能力，找到客戶真正的卡點</p>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SLIDE 14: HW3 TITLE -->
+    <!-- ============================================ -->
+    <div class="slide section-title">
+      <div class="hw-badge" style="background:var(--purple)">作業三</div>
+      <h1>客戶生存姿態<br><span class="hl-p">實戰辨識</span></h1>
+      <p class="sub">在接下來一週的業務活動中，觀察並記錄 2 位不同客戶的生存姿態</p>
+      <div class="card" style="margin-top:24px">
+        <h3>🎯 這份作業幫你練習什麼？</h3>
+        <p>四種生存姿態是術科考試重點。透過實際觀察與辨識，從「知道」進階到「看得出來」——這是執行師的核心能力</p>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SLIDE 15: STANCE - PLACATING -->
+    <!-- ============================================ -->
+    <div class="slide">
+      <div class="hw-badge" style="background:var(--purple)">生存姿態速查 ❶</div>
+      <h2>🙇 <span class="hl-o">討好型</span>客戶</h2>
+      <p class="sub" style="margin-bottom:14px">藐視自己的價值，將權力拱手讓人</p>
+      <div class="stance-grid">
+        <div class="stance" style="border-color:var(--orange)">
+          <h3>💬 語言特徵</h3>
+          <p>附和、道歉<br>「好好好，我回去考慮一下」<br>「都聽你的就好」</p>
+        </div>
+        <div class="stance" style="border-color:var(--orange)">
+          <h3>😟 情感表現</h3>
+          <p>乞求、懇求的語氣<br>虛弱的肢體姿勢<br>不敢表達真實意見</p>
+        </div>
+        <div class="stance" style="border-color:var(--orange)">
+          <h3>🎭 行為模式</h3>
+          <p>依賴型、嚴守紀律<br>什麼都說好<br>但永遠不簽約</p>
+        </div>
+        <div class="stance" style="border-color:var(--orange)">
+          <h3>🔍 業務辨識線索</h3>
+          <p>表面很配合<br>回家就消失<br>可能真正的決策者是配偶</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SLIDE 16: STANCE - BLAMING -->
+    <!-- ============================================ -->
+    <div class="slide">
+      <div class="hw-badge" style="background:var(--purple)">生存姿態速查 ❷</div>
+      <h2>👊 <span class="hl-r">指責型</span>客戶</h2>
+      <p class="sub" style="margin-bottom:14px">捍衛自己的權利，不接受任何藉口</p>
+      <div class="stance-grid">
+        <div class="stance" style="border-color:var(--red)">
+          <h3>💬 語言特徵</h3>
+          <p>否定、命令<br>「你們業務員都只想賺佣金」<br>「保險公司都是騙人的」</p>
+        </div>
+        <div class="stance" style="border-color:var(--red)">
+          <h3>😤 情感表現</h3>
+          <p>強而有力的肢體<br>僵硬緊繃<br>「我主宰著一切」</p>
+        </div>
+        <div class="stance" style="border-color:var(--red)">
+          <h3>🎭 行為模式</h3>
+          <p>攻擊、批判<br>質疑條款、挑戰專業<br>尋找你的錯誤</p>
+        </div>
+        <div class="stance" style="border-color:var(--red)">
+          <h3>🔍 業務辨識線索</h3>
+          <p>內在其實孤獨不安<br>需要被尊重和認可<br>不要正面對抗</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SLIDE 17: STANCE - SUPER REASONABLE -->
+    <!-- ============================================ -->
+    <div class="slide">
+      <div class="hw-badge" style="background:var(--purple)">生存姿態速查 ❸</div>
+      <h2>🧊 <span class="hl-p">超理智型</span>客戶</h2>
+      <p class="sub" style="margin-bottom:14px">保持客觀，不允許自己或他人關注感受</p>
+      <div class="stance-grid">
+        <div class="stance" style="border-color:var(--purple)">
+          <h3>💬 語言特徵</h3>
+          <p>極度客觀、抽象<br>「你把 IRR 算給我看就好」<br>「數據呢？報酬率多少？」</p>
+        </div>
+        <div class="stance" style="border-color:var(--purple)">
+          <h3>🧠 情感表現</h3>
+          <p>嚴厲、冷淡<br>僵硬的肢體姿勢<br>每次表述都要精確</p>
+        </div>
+        <div class="stance" style="border-color:var(--purple)">
+          <h3>🎭 行為模式</h3>
+          <p>獨裁、僵化<br>只看數字<br>拒絕談感受和家庭</p>
+        </div>
+        <div class="stance" style="border-color:var(--purple)">
+          <h3>🔍 業務辨識線索</h3>
+          <p>內在其實脆弱孤立<br>理性是他的保護殼<br>需要先被認可專業</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SLIDE 18: STANCE - IRRELEVANT -->
+    <!-- ============================================ -->
+    <div class="slide">
+      <div class="hw-badge" style="background:var(--purple)">生存姿態速查 ❹</div>
+      <h2>🎪 <span class="hl-g">打岔型</span>客戶</h2>
+      <p class="sub" style="margin-bottom:14px">將他人從話題上引開，不斷變換想法</p>
+      <div class="stance-grid">
+        <div class="stance" style="border-color:var(--green)">
+          <h3>💬 語言特徵</h3>
+          <p>混亂、無關<br>「對了你有看昨天新聞嗎？」<br>時常偏離保險主題</p>
+        </div>
+        <div class="stance" style="border-color:var(--green)">
+          <h3>😵‍💫 情感表現</h3>
+          <p>心煩意亂<br>不合時宜的行為<br>鬆散的肢體語言</p>
+        </div>
+        <div class="stance" style="border-color:var(--green)">
+          <h3>🎭 行為模式</h3>
+          <p>聊天很開心<br>一談保險就岔開<br>打斷你的說明</p>
+        </div>
+        <div class="stance" style="border-color:var(--green)">
+          <h3>🔍 業務辨識線索</h3>
+          <p>內在缺乏歸屬感<br>害怕面對壓力議題<br>需要先建立安全感</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SLIDE 19: HW3 OBSERVATION TEMPLATE -->
+    <!-- ============================================ -->
+    <div class="slide">
+      <div class="hw-badge" style="background:var(--purple)">作業三 ・ 觀察記錄表</div>
+      <h2>每位客戶記錄 <span class="hl-p">7 項</span></h2>
+      <p class="sub">至少完成 2 則觀察紀錄</p>
+      <div style="margin-top:14px">
+        <div class="field-row">
+          <div class="field-label" style="color:var(--purple)">① 情境</div>
+          <div class="field-desc">什麼場合？談什麼議題？</div>
+        </div>
+        <div class="field-row">
+          <div class="field-label" style="color:var(--purple)">② 客戶姿態</div>
+          <div class="field-desc">討好／指責／超理智／打岔？</div>
+        </div>
+        <div class="field-row">
+          <div class="field-label" style="color:var(--purple)">③ 語言</div>
+          <div class="field-desc">客戶說了什麼話讓你做出這個判斷？</div>
+        </div>
+        <div class="field-row">
+          <div class="field-label" style="color:var(--purple)">④ 情感</div>
+          <div class="field-desc">客戶的表情、語氣、肢體語言是什麼？</div>
+        </div>
+        <div class="field-row">
+          <div class="field-label" style="color:var(--purple)">⑤ 行為</div>
+          <div class="field-desc">客戶做了什麼具體動作？</div>
+        </div>
+        <div class="field-row">
+          <div class="field-label" style="color:var(--purple)">⑥ 你的姿態</div>
+          <div class="field-desc">面對這位客戶，你不自覺切換成了什麼姿態？</div>
+        </div>
+        <div class="field-row">
+          <div class="field-label" style="color:var(--purple)">⑦ 一致性</div>
+          <div class="field-desc">如果用一致性的方式重新回應，你會怎麼說？</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SLIDE 20: HW4 TITLE -->
+    <!-- ============================================ -->
+    <div class="slide section-title">
+      <div class="hw-badge" style="background:var(--purple)">作業四</div>
+      <h1>用冰山理解<br>你最<span class="hl-p">頭痛</span>的客戶</h1>
+      <p class="sub">選一位你目前經營中覺得最難突破的客戶，試著站在他的角度，推測他的冰山</p>
+      <div class="card" style="margin-top:24px">
+        <h3>🎯 這份作業幫你練習什麼？</h3>
+        <p>冰山理論是薩提爾模式的核心工具。在書寫中練習「穿透行為表面、看見深層渴望」的能力，為對個案做冰山探索打基礎</p>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SLIDE 21: ICEBERG VISUAL -->
+    <!-- ============================================ -->
+    <div class="slide" style="align-items:center;text-align:center">
+      <div class="hw-badge" style="background:var(--purple)">作業四 ・ 冰山模型</div>
+      <h2>客戶的<span class="hl">冰山</span>七層探索</h2>
+      <div class="iceberg" style="margin-top:16px">
+        <div class="ice-layer ice-above">
+          <div class="ice-icon">👁️</div>
+          <div class="ice-label" style="color:var(--accent)">行為</div>
+          <div class="ice-hint">客戶外在表現出什麼？（已讀不回、一直拖延、每次都說要問老婆）</div>
+        </div>
+        <div class="ice-line"></div>
+        <div class="ice-layer ice-below">
+          <div class="ice-icon">😰</div>
+          <div class="ice-label" style="color:var(--red)">感受</div>
+          <div class="ice-hint">可能的情緒？（焦慮、不信任、害怕做錯決定）</div>
+        </div>
+        <div class="ice-layer ice-below">
+          <div class="ice-icon">😣</div>
+          <div class="ice-label" style="color:var(--orange)">感受的感受</div>
+          <div class="ice-hint">對自己有這情緒又有何感受？（對猶豫感到丟臉）</div>
+        </div>
+        <div class="ice-layer ice-below">
+          <div class="ice-icon">📐</div>
+          <div class="ice-label" style="color:var(--purple)">觀點</div>
+          <div class="ice-hint">信念/過去經驗？（以前被不好的業務員騙過）</div>
+        </div>
+        <div class="ice-layer ice-below">
+          <div class="ice-icon">🎯</div>
+          <div class="ice-label" style="color:#e05580">期待</div>
+          <div class="ice-hint">對自己/對你/對保險的期待？</div>
+        </div>
+        <div class="ice-layer ice-below">
+          <div class="ice-icon">💎</div>
+          <div class="ice-label" style="color:var(--accent)">渴望</div>
+          <div class="ice-hint">最深層渴望？（安全感、被尊重、不想犯錯）</div>
+        </div>
+        <div class="ice-layer ice-below">
+          <div class="ice-icon">🌟</div>
+          <div class="ice-label" style="color:gold">自我/大我</div>
+          <div class="ice-hint">他是怎樣的人？他重視什麼？</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SLIDE 22: HW4 STEPS -->
+    <!-- ============================================ -->
+    <div class="slide">
+      <div class="hw-badge" style="background:var(--purple)">作業四 ・ 操作步驟</div>
+      <h2>三步完成<span class="hl-p">冰山探索</span></h2>
+      <div class="steps" style="margin-top:24px">
+        <div class="step" style="border-top:3px solid var(--red)">
+          <div class="icon">🎯</div>
+          <h3>Step 1 選人</h3>
+          <p>選一位你目前<br>最難突破的客戶<br><br><span style="font-size:0.78rem;color:var(--ink-dim)">可以是經營很久<br>卻始終沒進展的</span></p>
+        </div>
+        <div class="step" style="border-top:3px solid var(--purple)">
+          <div class="icon">🧊</div>
+          <h3>Step 2 探冰山</h3>
+          <p>站在客戶的角度<br>由上往下<br>逐層推測填寫<br><br><span style="font-size:0.78rem;color:var(--ink-dim)">用同理心<br>不是用猜測</span></p>
+        </div>
+        <div class="step" style="border-top:3px solid var(--accent)">
+          <div class="icon">💬</div>
+          <h3>Step 3 設計回應</h3>
+          <p>理解冰山後<br>設計下次碰面的<br>第一句話<br><br><span style="font-size:0.78rem;color:var(--ink-dim)">並說明為什麼<br>這樣開場</span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SLIDE 23: HW4 REFLECTION -->
+    <!-- ============================================ -->
+    <div class="slide" style="justify-content:center;text-align:center">
+      <div class="hw-badge" style="background:var(--purple)">作業四 ・ 關鍵反思</div>
+      <h2>寫完冰山後，回答這個問題</h2>
+      <div class="reflect" style="margin-top:28px">
+        <div class="reflect-q">「理解了客戶的冰山之後，<br>我下一次跟他碰面時，<br><span class="hl">第一句話</span>想要怎麼說？<br><span class="hl-p">為什麼？</span>」</div>
+      </div>
+      <p class="sub" style="margin-top:20px;text-align:center">這不只是作業，這是你下一次真正面談的<span class="hl">行動計畫</span></p>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SLIDE 24: SUBMISSION -->
+    <!-- ============================================ -->
+    <div class="slide closing">
+      <svg style="width:80px;height:80px;margin-bottom:20px" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#64b5f6"/>
+            <stop offset="25%" style="stop-color:#7c5cbf"/>
+            <stop offset="50%" style="stop-color:#e05580"/>
+            <stop offset="75%" style="stop-color:#ff8a65"/>
+            <stop offset="100%" style="stop-color:#ffd54f"/>
+          </linearGradient>
+        </defs>
+        <path d="M100 45 C60 45 30 70 30 105 C30 135 50 155 75 160 L70 175 C70 180 75 185 80 185 L85 185 C85 170 85 165 85 160 C90 161 95 161 100 161 C140 161 170 135 170 105 C170 70 140 45 100 45Z" fill="url(#bg2)"/>
+        <text x="90" y="30" fill="#00A89D" font-size="16" font-weight="bold">+</text>
+        <text x="105" y="22" fill="#00A89D" font-size="22" font-weight="bold">+</text>
+        <text x="120" y="32" fill="#00A89D" font-size="14" font-weight="bold">+</text>
+      </svg>
+      <h2>繳交說明</h2>
+      <div class="card" style="margin-top:20px;text-align:left;max-width:520px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:flex-start;gap:10px">
+            <span style="font-size:1.2rem">📝</span>
+            <p style="font-size:0.92rem;color:var(--ink-dim);line-height:1.5"><strong style="color:var(--ink)">格式</strong>：手寫或打字皆可，重點是你的真實覺察</p>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:10px">
+            <span style="font-size:1.2rem">📅</span>
+            <p style="font-size:0.92rem;color:var(--ink-dim);line-height:1.5"><strong style="color:var(--ink)">Day 1 作業</strong>：第一天下課後一週內繳交</p>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:10px">
+            <span style="font-size:1.2rem">📅</span>
+            <p style="font-size:0.92rem;color:var(--ink-dim);line-height:1.5"><strong style="color:var(--ink)">Day 2 作業</strong>：第二天下課後一週內繳交</p>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:10px">
+            <span style="font-size:1.2rem">⭐</span>
+            <p style="font-size:0.92rem;color:var(--ink-dim);line-height:1.5"><strong style="color:var(--ink)">計分</strong>：作業佔平時成績 20%–30%</p>
+          </div>
+        </div>
+      </div>
+      <p class="sub" style="margin-top:20px;text-align:center;font-weight:600;color:var(--accent)">這些作業不只是交作業<br>而是讓你在下一次面談中產生改變</p>
+      <p class="cover-ig" style="margin-top:16px">roger820510 ＠ nlplife</p>
+    </div>
+
+  </div><!-- /book -->
+</div><!-- /notebook -->
+
+<div class="bar" id="bar"></div>
+<div class="cnt" id="cnt"></div>
+<div class="nav-hint">← → 鍵或點擊翻頁 ｜ 點擊右側標籤快速跳轉</div>
+
+<script>
+(function(){
+  var S=document.querySelectorAll('.slide'),
+      bar=document.getElementById('bar'),
+      cnt=document.getElementById('cnt'),
+      tabs=document.querySelectorAll('.tab'),
+      tabTargets=[0,2,3,9,12,13,19,23],
+      c=0;
+
+  function show(i){
+    if(i<0||i>=S.length)return;
+    S[c].classList.remove('on');
+    c=i;
+    S[c].classList.add('on');
+    bar.style.width=((c+1)/S.length*100)+'%';
+    cnt.textContent=(c+1)+'/'+S.length;
+    updateTabs();
+    setTimeout(anim,100);
+  }
+
+  function updateTabs(){
+    var activeIdx=0;
+    for(var t=tabTargets.length-1;t>=0;t--){
+      if(c>=tabTargets[t]){activeIdx=t;break}
+    }
+    tabs.forEach(function(tab,i){
+      tab.classList.toggle('active',i===activeIdx);
+    });
+  }
+
+  window.goTab=function(i){show(i)};
+
+  function anim(){
+    var s=S[c];
+    var els=s.querySelectorAll('.step,.stance,.field-row,.ice-layer');
+    els.forEach(function(e){e.classList.remove('in')});
+    els.forEach(function(e,i){
+      setTimeout(function(){e.classList.add('in')},i*150);
+    });
+  }
+
+  document.addEventListener('keydown',function(e){
+    if(['ArrowRight','ArrowDown',' '].indexOf(e.key)>-1){e.preventDefault();show(c+1)}
+    if(['ArrowLeft','ArrowUp'].indexOf(e.key)>-1){e.preventDefault();show(c-1)}
+    if(e.key==='Home'){e.preventDefault();show(0)}
+    if(e.key==='End'){e.preventDefault();show(S.length-1)}
+  });
+
+  document.querySelectorAll('.slide').forEach(function(slide){
+    slide.addEventListener('click',function(e){
+      if(e.target.closest('.tab'))return;
+      e.clientX>innerWidth/2?show(c+1):show(c-1);
+    });
+  });
+
+  var tx=0;
+  document.body.addEventListener('touchstart',function(e){tx=e.touches[0].clientX});
+  document.body.addEventListener('touchend',function(e){
+    var d=e.changedTouches[0].clientX-tx;
+    if(Math.abs(d)>50){d<0?show(c+1):show(c-1)}
+  });
+
+  cnt.textContent='1/'+S.length;
+  bar.style.width=(1/S.length*100)+'%';
+  setTimeout(anim,300);
+})();
+</script>
+
+</body>
+</html>
